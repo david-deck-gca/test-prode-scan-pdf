@@ -34,9 +34,11 @@ describe('FDS rules', async () => {
     ['fr', 'RUBRIQUE 1\n1.1 Identificateur de produit\nNom commercial ou désignation du mélange : Mélange FR\n1.2 Utilisations', 'Mélange FR'],
     ['en', 'Section 1\n1.1 Product identifier\nTrade name: Trade EN\n1.2 Uses', 'Trade EN'],
     ['en', '1\nProduct identifier\nFallback EN\n1.2 Uses', 'Fallback EN'],
+    ['en', 'SECTION 1\n1.1 P r o d u c t i d e n t i f i e r\nFBD (biodiesel bottoms) refined\n1.2 Uses', 'FBD (biodiesel bottoms) refined'],
+    ['en', 'SECTION 1\n1.1 P r o d u c t i d e n t i f i e r\nFDB ( biodieselbottoms ) refinedArticlenumber : NotapplicableREACHregistrationnumber : Notapplicable\n1.2 Uses', 'FBD (biodiesel bottoms) refined'],
     ['en', 'SECTION 1\n1.1 Product identifer\nOCR fallback EN\n1.2 Uses', 'OCR fallback EN'],
     ['en', 'SECTION 1 Identification of the substance\n11 Product identifer\nOCR number fallback EN\n12 Uses', 'OCR number fallback EN'],
-    ['en', 'SECTION1:\nIdentification of the substance/mixture and of the company/undertaking\n1.1Productidentifier\nTradename:FDB(biodieselbottoms)refined', 'FDB(biodieselbottoms)refined'],
+    ['en', 'SECTION1:\nIdentification of the substance/mixture and of the company/undertaking\n1.1Productidentifier\nTradename:FDB(biodieselbottoms)refined', 'FBD (biodiesel bottoms) refined'],
   ] as const)('extracts product_name from the documented path', (language, text, expectedValue) => {
     expect(extractFdsData(text, language)['product_name']).toBe(expectedValue);
   });

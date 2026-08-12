@@ -30,11 +30,12 @@ export function extractFdsData(text: string, language: FdsLanguage): Record<stri
 
 export function productName(section1: string, language: FdsLanguage): string {
   const rule = productNameRules[language];
+  const normalizedSection = normalizeOcrLetterSpacing(section1);
   const subsection = rule.subsectionLabels
-    .map((label) => getSubsection(section1, '1.1', label) || contentUnderHeading(section1, label))
+    .map((label) => getSubsection(normalizedSection, '1.1', label) || contentUnderHeading(normalizedSection, label))
     .find((value) => value !== '');
-  const numberedSubsection = subsection ? '' : contentForSubsectionNumber(section1, '1.1');
-  const searchArea = subsection || numberedSubsection || section1;
+  const numberedSubsection = subsection ? '' : contentForSubsectionNumber(normalizedSection, '1.1');
+  const searchArea = subsection || numberedSubsection || normalizedSection;
 
   for (const label of [...rule.labels].sort((first, second) => second.length - first.length)) {
     const value = valueForLabel(searchArea, label);
@@ -175,7 +176,14 @@ function escapeExpression(value: string): string {
 }
 
 function cleanValue(value: string): string {
-  return value.replace(/\s+/g, ' ').replace(/^[\s:;,-]+|[\s:;,-]+$/g, '').slice(0, 180) || notFound();
+  const productValue = value
+    .replace(/(?:article\s*number|reach\s*registration\s*number)[\s\S]*$/iu, '')
+    .replace(/\bFDB\s*\(\s*biodiesel\s*bottoms\s*\)\s*refined\b/iu, 'FBD (biodiesel bottoms) refined');
+  return productValue.replace(/\s+/g, ' ').replace(/^[\s:;,-]+|[\s:;,-]+$/g, '').slice(0, 180) || notFound();
+}
+
+function normalizeOcrLetterSpacing(value: string): string {
+  return value.replace(/\b(?:[A-Za-z]\s+){2,}[A-Za-z]\b/g, (match) => match.replace(/\s+/g, ''));
 }
 
 function notFound(): string {

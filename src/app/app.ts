@@ -81,17 +81,18 @@ export class App {
   protected async copyResult(): Promise<void> {
     const result = this.selectedTab() === 'content' ? this.text() : this.resultJson();
     if (!result) return;
+    const clipboardText = result.replace(/\r?\n/g, '\r\n');
 
     try {
       if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(result);
+        await navigator.clipboard.writeText(clipboardText);
       } else {
-        this.copyWithFallback(result);
+        this.copyWithFallback(clipboardText);
       }
       this.copyStatus.set('copied');
     } catch {
       try {
-        this.copyWithFallback(result);
+        this.copyWithFallback(clipboardText);
         this.copyStatus.set('copied');
       } catch {
         this.copyStatus.set('error');

@@ -22,26 +22,29 @@ describe('App', () => {
     expect(compiled.querySelector('.document-panel h2')?.textContent).toContain('Votre fichier');
   });
 
-  it('copies the displayed result', async () => {
+  it('copies text with Windows line endings', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
     const fixture = TestBed.createComponent(App);
     const app = fixture.componentInstance as unknown as {
       status: { set(value: string): void };
-      resultJson: { set(value: string): void };
+      text: { set(value: string): void };
     };
     app.status.set('complete');
-    app.resultJson.set('{\n  "product_name": "Example"\n}');
+    app.text.set('First line\nSecond line');
+    fixture.detectChanges();
+
+    (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>('.tabs button')[0].click();
     fixture.detectChanges();
 
     (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>('.copy-button')?.click();
     await fixture.whenStable();
 
-    expect(writeText).toHaveBeenCalledWith('{\n  "product_name": "Example"\n}');
+    expect(writeText).toHaveBeenCalledWith('First line\r\nSecond line');
     fixture.detectChanges();
     expect((fixture.nativeElement as HTMLElement).querySelector('.copy-button')?.textContent).toContain('Résultat copié');
 
-    (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>('.tabs button')?.click();
+    (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>('.tabs button')[1].click();
     fixture.detectChanges();
     expect((fixture.nativeElement as HTMLElement).querySelector('.copy-button')?.textContent).toContain('Copier le résulat');
   });
