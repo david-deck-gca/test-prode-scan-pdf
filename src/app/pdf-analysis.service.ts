@@ -1,7 +1,10 @@
 import { Injectable } from '@angular/core';
+import type { PDFDocumentProxy } from 'pdfjs-dist';
 import { extractFdsData, type FdsLanguage } from './fds-rules';
 
 export type { FdsLanguage } from './fds-rules';
+
+type PaddleOcr = Awaited<ReturnType<(typeof import('@gutenye/ocr-browser'))['default']['create']>>;
 
 export interface PdfAnalysis {
   text: string;
@@ -12,21 +15,27 @@ export interface PdfAnalysis {
 @Injectable({ providedIn: 'root' })
 export class PdfAnalysisService {
   private pdfjs: Promise<typeof import('pdfjs-dist')> | undefined;
+  private paddleOcr: Promise<PaddleOcr> | undefined;
 
   async analyse(file: File, language: FdsLanguage): Promise<PdfAnalysis> {
-    const { pageCount, text } = await this.extractText(file);
-    if (!text.trim()) {
-      throw new Error('Ce PDF ne contient pas de texte selectionnable. Un moteur OCR est necessaire pour les documents numerises.');
+    const { pageCount, text, pdf } = await this.extractText(file);
+    const usableText = text.trim() ? text : await this.extractTextWithOcr(pdf);
+    if (!usableText.trim()) {
+      throw new Error('Aucun texte n\'a pu etre reconnu dans ce document.');
     }
 
     return {
-      text,
+      text: usableText,
       pageCount,
-      fdsData: extractFdsData(text, language),
+      fdsData: extractFdsData(usableText, language),
     };
   }
 
-  private async extractText(file: File): Promise<{ text: string; pageCount: number }> {
+  private async extractText(file: File): Promise<{
+    text: string;
+    pageCount: number;
+    pdf: PDFDocumentProxy;
+  }> {
     const { getDocument } = await this.getPdfJs();
     const pdf = await getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
     const pages: string[] = [];
@@ -54,7 +63,58 @@ export class PdfAnalysisService {
       pages.push(pageText);
     }
 
-    return { text: pages.join('\n\n'), pageCount: pdf.numPages };
+    return { text: pages.join('\n\n'), pageCount: pdf.numPages, pdf };
+  }
+
+  private async extractTextWithOcr(
+    pdf: PDFDocumentProxy,
+  ): Promise<string> {
+    const ocr = await this.getPaddleOcr();
+    const pages: string[] = [];
+    for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
+      const page = await pdf.getPage(pageNumber);
+      const viewport = page.getViewport({ scale: 2 });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.ceil(viewport.width);
+      canvas.height = Math.ceil(viewport.height);
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('Impossible de preparer une page pour la reconnaissance OCR.');
+
+      await page.render({ canvas, canvasContext: context, viewport }).promise;
+      const image = await new Promise<Blob>((resolve, reject) => canvas.toBlob((blob) => {
+        if (blob) resolve(blob);
+        else reject(new Error('Impossible de preparer une image pour la reconnaissance OCR.'));
+      }, 'image/png'));
+      const imageUrl = URL.createObjectURL(image);
+      try {
+        const lines = await ocr.detect(imageUrl);
+        pages.push(lines.map((line) => line.text).filter(Boolean).join('\n'));
+      } finally {
+        URL.revokeObjectURL(imageUrl);
+      }
+    }
+    return pages.filter(Boolean).join('\n\n');
+  }
+
+  private getPaddleOcr(): Promise<PaddleOcr> {
+    this.paddleOcr ??= this.createPaddleOcr();
+    return this.paddleOcr;
+  }
+
+  private async createPaddleOcr(): Promise<PaddleOcr> {
+    const [{ default: Ocr }, ort] = await Promise.all([
+      import('@gutenye/ocr-browser'),
+      import('onnxruntime-web'),
+    ]);
+    ort.env.wasm.wasmPaths = new URL('assets/paddleocr/ort/', document.baseURI).toString();
+    ort.env.wasm.numThreads = 1;
+    return Ocr.create({
+      models: {
+        detectionPath: new URL('assets/paddleocr/models/ch_PP-OCRv4_det_infer.onnx', document.baseURI).toString(),
+        recognitionPath: new URL('assets/paddleocr/models/ch_PP-OCRv4_rec_infer.onnx', document.baseURI).toString(),
+        dictionaryPath: new URL('assets/paddleocr/models/ppocr_keys_v1.txt', document.baseURI).toString(),
+      },
+    });
   }
 
   private getPdfJs(): Promise<typeof import('pdfjs-dist')> {

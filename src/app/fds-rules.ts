@@ -33,14 +33,17 @@ export function productName(section1: string, language: FdsLanguage): string {
   const subsection = rule.subsectionLabels
     .map((label) => getSubsection(section1, '1.1', label) || contentUnderHeading(section1, label))
     .find((value) => value !== '');
-  const searchArea = subsection || section1;
+  const numberedSubsection = subsection ? '' : contentForSubsectionNumber(section1, '1.1');
+  const searchArea = subsection || numberedSubsection || section1;
 
   for (const label of [...rule.labels].sort((first, second) => second.length - first.length)) {
     const value = valueForLabel(searchArea, label);
     if (value) return cleanValue(value);
   }
 
-  const fallback = fallbackValue(subsection ?? '');
+  // Never use a section title as a product name when OCR did not recognize subsection 1.1.
+  const fallbackArea = subsection || numberedSubsection;
+  const fallback = fallbackArea ? fallbackValue(fallbackArea, rule) : undefined;
   return fallback ? cleanValue(fallback) : notFound();
 }
 
@@ -65,17 +68,17 @@ function getSection(text: string, number: number, language: FdsLanguage): string
 }
 
 function getSubsection(section: string, number: string, label: string): string {
-  const escapedNumber = number.replace('.', '\\.');
-  const escapedLabel = escapeExpression(label).replaceAll(' ', '\\s+');
+  const numberExpression = ocrSubsectionNumber(number);
+  const escapedLabel = ocrLabel(label);
   const expression = new RegExp(
-    `(?:^|\\n|\\s)${escapedNumber}\\s*\\.?\\s*${escapedLabel}\\s*:?\\s*([\\s\\S]*?)(?=(?:\\n|\\s)1\\.2\\s|$)`,
+    `(?:^|\\n|\\s)${numberExpression}\\s*\\.?\\s*${escapedLabel}\\s*:?\\s*([\\s\\S]*?)(?=(?:\\n|\\s)${ocrSubsectionNumber('1.2')}\\s|$)`,
     'iu',
   );
   return section.match(expression)?.[1] ?? '';
 }
 
 function contentUnderHeading(section: string, label: string): string {
-  const escapedLabel = escapeExpression(label).replaceAll(' ', '\\s+');
+  const escapedLabel = ocrLabel(label);
   const expression = new RegExp(
     `(?:^|\\n)\\s*${escapedLabel}\\s*:?\\s*([\\s\\S]*?)(?=(?:\\n|\\s)1\\.2\\s|$)`,
     'iu',
@@ -83,8 +86,24 @@ function contentUnderHeading(section: string, label: string): string {
   return section.match(expression)?.[1] ?? '';
 }
 
+function contentForSubsectionNumber(section: string, number: string): string {
+  const expression = new RegExp(
+    `(?:^|\\n)\\s*${ocrSubsectionNumber(number)}\\s*\\.?\\s*([\\s\\S]*?)(?=(?:\\n|\\s)${ocrSubsectionNumber('1.2')}\\s|$)`,
+    'iu',
+  );
+  return section.match(expression)?.[1] ?? '';
+}
+
+function ocrSubsectionNumber(number: string): string {
+  return number.split('.').map(escapeExpression).join('\\s*[.\\-]?\\s*');
+}
+
+function ocrLabel(label: string): string {
+  return escapeExpression(label).replaceAll(' ', '\\s*');
+}
+
 function valueForLabel(section: string, label: string): string | undefined {
-  const escapedLabel = escapeExpression(label).replaceAll(' ', '\\s+');
+  const escapedLabel = ocrLabel(label);
   const expression = new RegExp(`(?:^|\\n)\\s*${escapedLabel}\\s*(?::|-)\\s*([^\\n]*)`, 'imu');
   const match = section.match(expression);
   if (!match) return interleavedLabelValue(section, label);
@@ -104,13 +123,13 @@ function interleavedLabelValue(section: string, label: string): string | undefin
   const suffix = label.slice(separatorIndex + separator.length);
 
   const expression = new RegExp(
-    `${escapeExpression(prefix).replaceAll(' ', '\\s+')}\\s+(.+?)\\s+${escapeExpression(suffix).replaceAll(' ', '\\s+')}`,
+    `${ocrLabel(prefix)}\\s+(.+?)\\s+${ocrLabel(suffix)}`,
     'iu',
   );
   return section.match(expression)?.[1];
 }
 
-function fallbackValue(subsection: string): string | undefined {
+function fallbackValue(subsection: string, rule: ProductNameRule): string | undefined {
   if (!subsection) return undefined;
 
   const lines = subsection
@@ -119,10 +138,30 @@ function fallbackValue(subsection: string): string | undefined {
     .filter((line) => line.length > 0);
 
   for (const line of lines) {
+    const inlineValue = valueAfterHeading(line, [...rule.subsectionLabels, ...rule.labels]);
+    if (inlineValue) return inlineValue;
+    if (isProductHeading(line, [...rule.subsectionLabels, ...rule.labels])) continue;
     if (!looksLikeFieldLabel(line)) return line;
   }
 
   return undefined;
+}
+
+function valueAfterHeading(value: string, headings: readonly string[]): string | undefined {
+  for (const heading of headings) {
+    const expression = new RegExp(`^${ocrLabel(heading)}\\s*(?::|-)\\s*(.+)$`, 'iu');
+    const match = value.match(expression);
+    if (match?.[1].trim()) return match[1];
+  }
+  return undefined;
+}
+
+function isProductHeading(value: string, headings: readonly string[]): boolean {
+  return /^product\s+ident\w*\s*:?$/iu.test(value)
+    || headings.some((heading) => new RegExp(
+    `^${ocrLabel(heading)}\\s*:?$`,
+    'iu',
+  ).test(value));
 }
 
 function looksLikeFieldLabel(value: string): boolean {

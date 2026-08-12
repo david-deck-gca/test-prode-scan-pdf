@@ -18,6 +18,10 @@
           "options": {
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
+            "allowedCommonJsDependencies": [
+              "@techstark/opencv-js",
+              "js-clipper"
+            ],
             "assets": [
               {
                 "glob": "**/*",
@@ -27,6 +31,21 @@
                 "glob": "pdf.worker.min.mjs",
                 "input": "node_modules/pdfjs-dist/build",
                 "output": "assets/pdfjs"
+              },
+              {
+                "glob": "ort-wasm*.*",
+                "input": "node_modules/onnxruntime-web/dist",
+                "output": "assets/paddleocr/ort"
+              },
+              {
+                "glob": "*",
+                "input": "node_modules/@gutenye/ocr-models/assets",
+                "output": "assets/paddleocr/models"
+              },
+              {
+                "glob": "opencv-browser.js",
+                "input": "node_modules/@techstark/opencv-js/dist",
+                "output": "/"
               }
             ],
             "styles": [

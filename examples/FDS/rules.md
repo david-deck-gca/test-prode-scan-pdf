@@ -1,6 +1,6 @@
 - key: product_name
   - language: en
-    - path: 1 / Product identifier (fallback under it) or Section 1 / 1.1 / "Trade name" or "Product name"
+    - path: 1 / Product identifier (fallback under it) or Section 1 / 1.1 / "Trade name" or "Product name"; fallback to the content of 1.1 when OCR alters the heading
   - language: fr
     - path: RUBRIQUE 1 / 1.1 (optional, fallback under it) / "Nom du produit" or "Nom commercial" or "Nom commercial ou désignation du mélange"
 - key: un_number

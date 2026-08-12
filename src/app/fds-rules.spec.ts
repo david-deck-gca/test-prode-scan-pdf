@@ -34,6 +34,9 @@ describe('FDS rules', async () => {
     ['fr', 'RUBRIQUE 1\n1.1 Identificateur de produit\nNom commercial ou désignation du mélange : Mélange FR\n1.2 Utilisations', 'Mélange FR'],
     ['en', 'Section 1\n1.1 Product identifier\nTrade name: Trade EN\n1.2 Uses', 'Trade EN'],
     ['en', '1\nProduct identifier\nFallback EN\n1.2 Uses', 'Fallback EN'],
+    ['en', 'SECTION 1\n1.1 Product identifer\nOCR fallback EN\n1.2 Uses', 'OCR fallback EN'],
+    ['en', 'SECTION 1 Identification of the substance\n11 Product identifer\nOCR number fallback EN\n12 Uses', 'OCR number fallback EN'],
+    ['en', 'SECTION1:\nIdentification of the substance/mixture and of the company/undertaking\n1.1Productidentifier\nTradename:FDB(biodieselbottoms)refined', 'FDB(biodieselbottoms)refined'],
   ] as const)('extracts product_name from the documented path', (language, text, expectedValue) => {
     expect(extractFdsData(text, language)['product_name']).toBe(expectedValue);
   });
@@ -52,14 +55,11 @@ describe('FDS rules', async () => {
       continue;
     }
 
-    if (testCase.file === 'en/72941.pdf') {
-      // The fixture has no text layer; enable this assertion once an OCR stage exists.
-      it.skip(`${testCase.file} extracts ${testCase.key} (requires OCR)`, () => undefined);
-      continue;
-    }
-
     it(`${testCase.file} extracts ${testCase.key}`, async () => {
-      const text = await extractPdfText(testCase.file);
+      const text = testCase.file === 'en/72941.pdf'
+        // PaddleOCR runs in the browser; keep its validated transcription as a unit-test fixture.
+        ? await readText('en/72941.ocr.txt')
+        : await extractPdfText(testCase.file);
       expect(extractFdsData(text, language)[testCase.key]).toBe(testCase.expectedValue);
     }, 30_000);
   }
