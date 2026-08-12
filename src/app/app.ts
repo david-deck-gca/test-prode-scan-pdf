@@ -20,6 +20,7 @@ export class App {
   protected readonly resultJson = signal('');
   protected readonly pageCount = signal<number | undefined>(undefined);
   protected readonly error = signal('');
+  protected readonly copyStatus = signal<'idle' | 'copied' | 'error'>('idle');
 
   protected onFileSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
@@ -38,6 +39,7 @@ export class App {
     this.text.set('');
     this.resultJson.set('');
     this.pageCount.set(undefined);
+    this.copyStatus.set('idle');
     this.status.set('ready');
   }
 
@@ -45,6 +47,12 @@ export class App {
     this.language.set((event.target as HTMLSelectElement).value as FdsLanguage);
     this.status.set('ready');
     this.resultJson.set('');
+    this.copyStatus.set('idle');
+  }
+
+  protected selectTab(tab: 'content' | 'json'): void {
+    this.selectedTab.set(tab);
+    this.copyStatus.set('idle');
   }
 
   protected async runExtraction(): Promise<void> {
@@ -56,6 +64,7 @@ export class App {
     this.status.set('processing');
     this.text.set('');
     this.error.set('');
+    this.copyStatus.set('idle');
 
     try {
       const analysis = await this.pdfAnalysis.analyse(this.file, this.language());
@@ -67,6 +76,39 @@ export class App {
       this.status.set('ready');
       this.error.set(error instanceof Error ? error.message : 'Impossible d\'analyser ce fichier.');
     }
+  }
+
+  protected async copyResult(): Promise<void> {
+    const result = this.selectedTab() === 'content' ? this.text() : this.resultJson();
+    if (!result) return;
+
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(result);
+      } else {
+        this.copyWithFallback(result);
+      }
+      this.copyStatus.set('copied');
+    } catch {
+      try {
+        this.copyWithFallback(result);
+        this.copyStatus.set('copied');
+      } catch {
+        this.copyStatus.set('error');
+      }
+    }
+  }
+
+  private copyWithFallback(value: string): void {
+    const textarea = document.createElement('textarea');
+    textarea.value = value;
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.append(textarea);
+    textarea.select();
+    const copied = document.execCommand('copy');
+    textarea.remove();
+    if (!copied) throw new Error('Copy command failed');
   }
 
   private formatSize(bytes: number): string {
