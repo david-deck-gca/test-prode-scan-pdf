@@ -1,0 +1,10 @@
+- key: product_name
+  - language: en
+    - path: 1 / Product identifier (fallback under it) or Section 1 / 1.1 / "Trade name" or "Product name"
+  - language: fr
+    - path: RUBRIQUE 1 / 1.1 (optional, fallback under it) / "Nom du produit" or "Nom commercial" or "Nom commercial ou désignation du mélange"
+- key: un_number
+  - language: en
+    - path: Section 14 / "UN number ADR" or "UN number"
+  - language: fr
+    - path: RUBRIQUE 14 / "Code ONU" or "Numéro ONU"

@@ -1,0 +1,56 @@
+<main>
+  <section class="workspace" aria-label="Espace d'extraction">
+    <div class="document-panel">
+      <div class="panel-heading"><div><p class="eyebrow">01. DOCUMENT</p><h2>Votre fichier</h2></div><span class="step-number">1 / 2</span></div>
+      <label class="upload-zone" for="pdf-upload">
+        <input id="pdf-upload" type="file" accept="application/pdf" (change)="onFileSelected($event)" />
+        <span class="upload-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v5h14v-5"/></svg></span>
+        <strong>Choisir un fichier PDF</strong>
+        <span>ou glissez-le simplement ici</span>
+      </label>
+      @if (error()) { <p class="error-message">{{ error() }}</p> }
+      <div class="file-row" [class.no-file]="fileSize() === ''">
+        <div class="pdf-icon">PDF</div>
+        <div class="file-details"><strong>{{ fileName() }}</strong>@if (fileSize()) { <span>{{ fileSize() }} <i></i> PDF</span> }</div>
+        <button type="button" class="more-button" aria-label="Actions du fichier">•••</button>
+      </div>
+      <div class="document-preview" aria-label="Apercu du document PDF">
+        <div class="paper"><span class="paper-label">CONTRAT DE LOCATION</span><b></b><b></b><b></b><b class="short"></b><span class="paper-block"></span><b></b><b></b><b class="short"></b></div>
+        <span>@if (pageCount()) { {{ pageCount() }} page@if (pageCount() !== 1) {s} } @else { Apercu du document }</span>
+      </div>
+    </div>
+
+    <div class="result-panel">
+      <div class="panel-heading"><div><p class="eyebrow">02. EXTRACTION</p><h2>Contenu reconnu</h2></div><span class="step-number">2 / 2</span></div>
+      <div class="tabs" role="tablist" aria-label="Format du resultat">
+        <button type="button" [class.active]="selectedTab() === 'content'" (click)="selectedTab.set('content')" role="tab" [attr.aria-selected]="selectedTab() === 'content'">Texte</button>
+        <button type="button" [class.active]="selectedTab() === 'json'" (click)="selectedTab.set('json')" role="tab" [attr.aria-selected]="selectedTab() === 'json'">Donnees JSON</button>
+      </div>
+      <div class="result-body">
+        @if (status() === 'processing') {
+          <div class="processing"><span class="scanner"></span><strong>Analyse FDS en cours...</strong><small>Lecture PDF, détection des rubriques et règles d'extraction</small></div>
+        } @else if (status() === 'complete') {
+          @if (selectedTab() === 'content') { <pre>{{ text() }}</pre> } @else { <pre>{{ resultJson() }}</pre> }
+        } @else {
+          <div class="empty-result"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h5M9 13h6M9 17h4"/></svg></span><strong>En attente d'analyse</strong><p>Selectionnez un document et lancez l'extraction pour afficher son contenu ici.</p></div>
+        }
+      </div>
+      <div class="result-footer"><span><i class="privacy-icon">⌁</i> Vos donnees restent sur votre appareil</span>@if (status() === 'complete') { <button type="button" class="copy-button">Copier le resultat</button> }</div>
+    </div>
+  </section>
+
+  <section class="action-bar">
+    <div><span class="mini-cube">◇</span><span><strong>Traitement par IA locale</strong><small>Aucune donnee envoyee vers un serveur</small></span></div>
+    <div class="action-controls">
+      <label class="language-control" for="fds-language">
+        <span>Langue</span>
+        <select id="fds-language" [value]="language()" (change)="onLanguageChanged($event)">
+          <option value="fr">fr</option>
+          <option value="en">en</option>
+          <option value="es">es</option>
+        </select>
+      </label>
+      <button type="button" class="extract-button" (click)="runExtraction()" [disabled]="status() === 'processing'">@if (status() === 'processing') { Analyse en cours... } @else { Lancer l'extraction <span>→</span> }</button>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,74 @@
+.action-controls {
+  display: flex;
+  align-items: stretch;
+  gap: 11px;
+}
+
+.action-bar .language-control {
+  height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px 0 13px;
+  border: 1px solid #8ecabd;
+  border-radius: 5px;
+  background: #f7fcfa;
+  color: #176f63;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.3px;
+}
+
+.action-controls .extract-button {
+  height: 46px;
+}
+
+.action-bar .language-control > span {
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.action-bar .language-control select {
+  padding: 3px 17px 3px 9px;
+  border: 0;
+  border-left: 1px solid #b8ded5;
+  background: transparent;
+  color: #155c54;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: bold;
+  outline-offset: 3px;
+}
+
+.action-bar .language-control select:focus-visible {
+  outline: 2px solid #087d70;
+}
+
+.action-bar .language-control:hover {
+  border-color: #4cae9d;
+  background: #eef9f5;
+}
+
+.result-panel .panel-heading {
+  padding: 0 27px;
+}
+
+@media (max-width: 480px) {
+  .action-controls {
+    width: 100%;
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .action-bar .language-control,
+  .action-controls .extract-button {
+    width: 100%;
+  }
+
+  .action-bar .language-control {
+    justify-content: space-between;
+  }
+}
