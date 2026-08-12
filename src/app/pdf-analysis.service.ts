@@ -111,8 +111,8 @@ export class PdfAnalysisService {
     return Ocr.create({
       models: {
         detectionPath: new URL('assets/paddleocr/models/ch_PP-OCRv4_det_infer.onnx', document.baseURI).toString(),
-        recognitionPath: new URL('assets/paddleocr/models/ch_PP-OCRv4_rec_infer.onnx', document.baseURI).toString(),
-        dictionaryPath: new URL('assets/paddleocr/models/ppocr_keys_v1.txt', document.baseURI).toString(),
+        recognitionPath: new URL('assets/paddleocr/models/latin_PP-OCRv5_mobile_rec.onnx', document.baseURI).toString(),
+        dictionaryPath: new URL('assets/paddleocr/models/latin_PP-OCRv5_mobile_rec_dict.txt', document.baseURI).toString(),
       },
     });
   }
