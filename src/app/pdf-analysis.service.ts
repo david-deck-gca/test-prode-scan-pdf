@@ -59,7 +59,10 @@ export class PdfAnalysisService {
 
   private getPdfJs(): Promise<typeof import('pdfjs-dist')> {
     this.pdfjs ??= import('pdfjs-dist').then((pdfjs) => {
-      pdfjs.GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url).toString();
+      pdfjs.GlobalWorkerOptions.workerSrc = new URL(
+        'assets/pdfjs/pdf.worker.min.mjs',
+        document.baseURI,
+      ).toString();
       return pdfjs;
     });
     return this.pdfjs;
