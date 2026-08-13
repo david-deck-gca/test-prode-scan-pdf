@@ -77,13 +77,11 @@ function parseTestCases(markdown: string): TestCase[] {
     .split(/(?=^- file:)/mu)
     .flatMap((block) => {
       const file = block.match(/^- file:\s*(.+)$/mu)?.[1]?.trim();
-      const expectedValues = block.match(
-        /^\s{2}- expected_values:\s*\r?\n((?:\s{4}- .+(?:\r?\n|$))*)/mu,
-      )?.[1];
+      if (!file) return [];
 
-      if (!file || !expectedValues) return [];
-
-      return [...expectedValues.matchAll(/^\s*-\s*([^:]+):\s*(.+)$/gmu)].map((match) => ({
+      return [...block.matchAll(
+        /^\s{2}- key:\s*(.+)\r?\n\s{4}- section:[^\r\n]*\r?\n\s{4}- expected_value:\s*(.+)$/gmu,
+      )].map((match) => ({
         file,
         key: match[1].trim(),
         expectedValue: match[2].trim(),
