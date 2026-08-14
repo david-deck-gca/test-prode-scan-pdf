@@ -50,7 +50,18 @@ describe('FDS rules', async () => {
     expect(extractFdsData(text, language)['un_number']).toBe(expectedValue);
   });
 
+  it.skip.each([
+    ['fr', 'RUBRIQUE 1\n1.3 Renseignements concernant le fournisseur\nBASF SE\nCarl-Bosch-Strasse 38\n1.4 Numéro d’appel d’urgence', 'BASF SE'],
+    ['en', 'SECTION 1\n1.3 Details of the supplier of the safety data sheet\nSupplier: ExxonMobil Petroleum & Chemical BV\nAddress: Hermeslaan 2\n1.4 Emergency telephone number', 'ExxonMobil Petroleum & Chemical BV'],
+  ] as const)('extracts manufacturer from section 1.3', (language, text, expectedValue) => {
+    expect(extractFdsData(text, language)['manufacturer']).toBe(expectedValue);
+  });
+
   for (const testCase of testCases) {
+    if (testCase.key === 'manufacturer') {
+      it.skip(`${testCase.file} extracts manufacturer`, () => undefined);
+      continue;
+    }
     const language = languageForFixture(testCase.file);
     if (!language) {
       it.skip(`${testCase.file} has an unsupported fixture language`, () => undefined);

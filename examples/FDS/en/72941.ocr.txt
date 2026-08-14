@@ -1,6 +1,182 @@
-SECTION 1: Identification of the substance/mixture and of the company/undertaking
+OBEX S.a.s. di Violin Laura
+sede legale: Via Stradelle 15 33084 CORDENONS (PN)
+sede operativa: Via Udine, 21 - 33080 - ZOPPOLA (PN)
+P.IVA - C.F. e CCIAA di PN IT 01691280935
+mail: amministrazione@obex.it
+tel. 393/1079593
 
-1.1 P r o d u c t i d e n t i f i e r
-FBD (biodiesel bottoms) refined
+Safety Data Sheet
+(according to Regulation (EC) No. 1907/2006 (REACH), Article 31)
+Print: 06.10.2022 Rev. N° 1 Revision date: 06.10.2022
 
-1.2 Relevant identified uses of the substance or mixture and uses advised against
+SECTION 1:
+Identification of the substance/mixture and of the company/undertaking
+1.1 Product identifier
+Trade name: FDB (biodiesel bottoms) refined
+Article number: Not applicable
+REACH registration number: Not applicable
+
+1.2 Relevant identified uses of the substance or mixture and uses advised against:
+Applications for the substance/mixture: Components for technical and energy applications
+
+1.3 Details of the supplier of the safety data sheet: Manufacturer/Supplier:
+INTERNAL IDENTIFICATION CODE ACQ01104
+
+SECTION 2:
+Hazards identification
+2.1 Classification of the substance or mixture
+Classification according to Regulation (EC) No 1272/2008
+The substance is NOT classified according to the CLP Regulation Classification according to Directive 67/548/EEC or Directive 1999/45/EC: Not applicable
+
+2.2 Label elements
+Labelling according to Regulation (EC) No 1272/2008: Not applicable
+Hazard pictograms: No hazardous substance present
+Warning: No hazardous substance present
+Hazard statements: In case of fire, may produce carbon monoxide, ash and fumes.
+
+SECTION 3:
+Composition/information on ingredients
+3.1 Mixture of methyl esters
+3.2 Natural organic substances concentration in the mixture < 25 %.
+3.3 Mixture of glycerol carboxylic esters (mono-, di- and triglycerides) > 10 %.
+3.5 Glycerol: concentration in the mixture < 1 %
+3.6 Water concentration in the mixture < 1%
+3.7 Polycondensation products: concentration in the mixture >5%.
+
+SECTION 4:
+First aid measures
+4.1 Description of first aid measures
+General information: No specific measures required
+After inhalation: Move to a well ventilated area, if breathing is laboured provide oxygen, in case of symptoms consult doctor
+After skin contact: Product is not irritating, but may be hot under normal conditions. Remove contaminated clothing immediately, also wash clothing with soap and water before re-use
+After eye contact: Rinse opened eye for several minutes under running water and seek medical advice
+After swallowing: Wash and rinse mouth without swallowing. Do not give drink or induce vomiting if the person is convulsing or not fully conscious
+4.2 Most important symptoms and effects, acute and delayed
+No further information available
+4.3 Indication of any immediate medical attention and special treatment needed
+No further information available
+
+SECTION 5:
+Fire-fighting measures
+5.1 Extinguishing media
+Suitable extinguishing media: Isolate from open flames. Use extinguishing media appropriate to the environment. Water spray, water jet (may be ineffective on fire, but will protect rescuers and cool closed containers). Chemical extinguishing powder. Foam. Carbon dioxide (CO2)
+5.2 Special hazards arising from the substance or mixture
+In case of fire, carbon oxides (COx) may be released. No explosion hazard
+5.3 Recommendations for firefighters
+Protective equipment: Wear protective clothing conforming to European standard EN469. Wear breathing apparatus. Do not inhale combustion gases.
+Additional information: Cool containers with water jets. Collect fire-fighting water separately. Must not be discharged into sewer.
+
+SECTION 6:
+Accidental release measures
+6.1 Personal precautions, protective equipment and emergency procedures
+Wear protective clothing. Wear protective goggles. In case of smoke/mists/aerosols wear respiratory protection
+6.2 Environmental precautions
+If material is released immediately carry out procedures to contain it, isolate the area, prevent entry and collect the spill also using pumps in sealed containers
+6.3 Methods and materials for containment and clean-up
+Collect the liquid with absorbent material (sand, tripoli, acid binders, universal binder, sawdust). Carefully clean up the affected area using hand or mechanical shovels if the material is solid; suitable cleaning media are hot water, steam and cleaning agents
+6.4 Reference to other sections
+No hazardous substances are released
+
+SECTION 7:
+Handling and storage
+7.1 Precautions for safe handling
+No special measures required. Information about fire and explosion: Provide extinguishing system ready in case of fire. The product is not flammable
+7.2 Conditions for safe storage, including any incompatibilities
+Storage: Requirements for storage rooms and containers: The product is physically and chemically stable for at least 2 years when stored at room temperature in its hermetically sealed containers. Exposure to ultra-light, oxidants and sunlight must be reduced to prevent loss of quality. Advice on mixed storage: Empty containers may contain residual material. Do not reuse without adequate precautions. Recommendation: Use coated steel, stainless steel and plastic materials. Good hygiene practices such as handling contaminated clothing with care, washing equipment in appropriate areas before entering public areas and smoking areas. Further guidance on storage conditions: To minimise electro-static discharges in transfers, ensure electrical continuity by grounding all equipment
+7.3 Specific end uses
+No further relevant information available
+
+SECTION 8:
+Exposure controls/personal protection
+8.1 Control parameters
+Additional information on the design of technical installations: No additional data, see item 7
+Components with limit values that must be monitored at the workplace: Not required
+Additional information: Lists valid at the date of compilation were used as basis
+8.2 Exposure controls
+Personal protective equipment:
+General protective and hygienic measures at work: Observe the usual safety measures when handling chemicals. Do not eat, drink or smoke while working.
+Protective mask: Not required in well-ventilated areas
+Protective gloves: Heat-resistant gloves. Glove material: The choice of suitable gloves depends not only on the material, but also on other quality characteristics that vary from one manufacturer to another. Breakthrough time of the glove material: Ask the glove supplier for the precise penetration time that must be observed
+Eye protection: protective goggles, provide quick access to eyewash facilities and/or emergency showers
+Body protection: Protective work clothing. The product may be hot
+Footwear: Safety footwear for professional use according to EN 345
+
+SECTION 9:
+Physical and chemical properties
+9.1 Information on basic physical and chemical properties
+General information: Appearance: Semi-solid at room temperature. Colour: Black. Odour: Characteristic. pH: not determined. Change in state: not measured. Flammability: > 180 °C. Self-ignition: the product is not self igniting. Decomposition temperature: not determined. Danger of explosion: the product is not explosive. Oxidising properties: the product is not oxidising. Vapour pressure: not determined. Relative density (water = 1): 0.85 at 75 °C and 0.95 at 15 °C. Vapour density: not determined. Evaporation rate: not determined. Solubility in/miscibility with water: insoluble. Viscosity: 50 cSt at 55 °C and 15 cSt at 100 °C
+9.2 Other information
+No further relevant information available
+
+SECTION 10:
+Stability and reactivity
+10.1 Reactivity
+The product is not reactive
+10.2 Chemical stability
+Thermal decomposition/conditions to avoid: The product does not decompose when used according to specifications
+10.3 Possibility of hazardous reactions
+Reacts easily with oxidants
+10.4 Conditions to avoid
+Avoid unventilated areas, excessive heat, open flames, sparks and electrical equipment
+10.5 Incompatible materials
+Strong oxidising materials and strong acids
+10.6 Hazardous decomposition products
+Release of CO2 and CO in case of fire
+
+SECTION 11:
+Toxicological information
+11.1 Information on toxicological effects
+Acute toxicity: Based on available data, the classification criteria are not met
+Primary irritancy: Skin corrosion/irritation: Allergic if warm. Eye damage/irritation: Based on available data, the classification criteria are not met. Respiratory system sensitisation: Based on available data, the classification criteria are not met. Additional toxicological data: CMR effects (carcinogenicity, mutagenicity and toxicity for reproduction): Germ cell mutagenicity: Based on available data. The classification criteria are not met. Carcinogenicity: Based on available data. The classification criteria are not met. Reproductive toxicity: Based on available data. The classification criteria are not met. Aspiration hazard: Based on available data, the classification criteria are not met
+
+SECTION 12:
+Ecological information
+12.1 Toxicity
+Aquatic toxicity: Sporadic contamination to the environment and aquatic organisms
+12.2 Persistence and degradability
+The product is biodegradable
+12.3 Bioaccumulative potential
+No further relevant information available
+12.4 Mobility in soil
+No further relevant information available
+Ecotoxic effects: Other information: Any spilled material must still be disposed of in approved facilities
+Further environmental information: General notes: Generally not hazardous for water. However, avoid release to the environment. The product is non-toxic, to be used only as a technical product and not for food use
+12.5 Results of PBT and vPvB assessment
+PBT: Not applicable
+vPvB: Not applicable
+12.6 Other adverse effects
+No further relevant information available
+
+SECTION 13:
+Disposal considerations
+13.1 Waste treatment methods
+Recommendations: Disposal in accordance with current regulations. The material as supplied, when unloaded or disposed of is not hazardous waste. It is the responsibility of the user of the product to characterise the product at the time of disposal. Do not allow the product to reach the sewage system. Uncleaned packaging: Disposal must be made in accordance with official regulations
+
+SECTION 14:
+Transport information
+14.1 UN number
+N.A.
+ADR/RID/ADN, IMDG, IATA standards: none
+14.2 UN shipping regulations
+Non-hazardous for transport by road, rail, sea and air
+14.3 Transport hazard class(es)
+ADR/RID/ADN, IMDG, IATA standards: none
+14.4 Packing group
+Regulations ADR/RID/ADN, IMDG, IATA: none
+14.5 Environmental hazards
+Not applicable
+14.6 Special precautions for users
+Not applicable
+14.7 Transport in bulk according to Annex II of Marpol 73/78 and the IBC Code
+Not applicable
+
+SECTION 15:
+Regulatory information
+15.1 Safety, health and environmental regulations/legislation specific for the substance or mixture
+National regulations: Directive 2012/18/EU: Not applicable. Names of hazardous substances - Annex I: Not applicable. Directive 2011/65/EU on the restriction of the use of certain hazardous substances in electrical and electronic equipment - Annex II: None of the ingredients is on the list. Water hazard class: In general the product is not hazardous to water
+15.2 Chemical safety assessment
+A chemical safety assessment has not been carried out
+
+SECTION 16:
+Other information
+These data are based on our present knowledge. However, they do not constitute a guarantee for specific product characteristics and do not establish a legally valid contractual relationship. It remains the user's responsibility to ensure that the information is appropriate and complete for his special use of this product. This MSDS has been prepared on the basis of the data provided by the International SDS templates.

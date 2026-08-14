@@ -8,3 +8,8 @@
     - path: Section 14 / "UN number ADR" or "UN number"
   - language: fr
     - path: RUBRIQUE 14 / "Code ONU" or "Numéro ONU"
+- key: manufacturer
+  - language: en
+    - path: Section 1 / 1.3 / first non-heading line; fallback after "Manufacturer", "Supplier", or "Company"
+  - language: fr
+    - path: RUBRIQUE 1 / 1.3 / first non-heading line; fallback after "Fabricant", "Fournisseur", or "Société"

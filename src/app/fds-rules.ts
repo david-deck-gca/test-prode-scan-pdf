@@ -5,6 +5,11 @@ interface ProductNameRule {
   subsectionLabels: readonly string[];
 }
 
+interface ManufacturerRule {
+  labels: readonly string[];
+  headingTerms: readonly string[];
+}
+
 // R1 from examples/FDS/rules.MD. Rules remain in code so extraction is available offline.
 const productNameRules: Record<FdsLanguage, ProductNameRule> = {
   fr: {
@@ -21,10 +26,26 @@ const productNameRules: Record<FdsLanguage, ProductNameRule> = {
   },
 };
 
+const manufacturerRules: Record<FdsLanguage, ManufacturerRule> = {
+  fr: {
+    labels: ['Fabricant', 'Fournisseur', 'Société', 'Nom de la société', 'Nom de la societe', 'Nom du fournisseur'],
+    headingTerms: ['Renseignements concernant le fournisseur', 'Informations concernant le fournisseur', 'Identification de la société'],
+  },
+  en: {
+    labels: ['Manufacturer', 'Supplier', 'Company name', 'Name of company', 'Name of supplier'],
+    headingTerms: ['Details of the supplier', 'Details of the manufacturer', 'Supplier details'],
+  },
+  es: {
+    labels: ['Fabricante', 'Proveedor', 'Empresa'],
+    headingTerms: ['Datos del proveedor', 'Datos del fabricante'],
+  },
+};
+
 export function extractFdsData(text: string, language: FdsLanguage): Record<string, string> {
   return {
     product_name: productName(getSection(text, 1, language) || text, language),
     un_number: unNumber(getSection(text, 14, language) || text, language),
+    manufacturer: manufacturer(text, language),
   };
 }
 
@@ -59,6 +80,33 @@ export function unNumber(section14: string, language: FdsLanguage): string {
   return section14.match(expression)?.[1] ?? notFound();
 }
 
+export function manufacturer(text: string, language: FdsLanguage): string {
+  const rule = manufacturerRules[language];
+  const section1 = getSection(text, 1, language) || text;
+  const normalizedSection = normalizeOcrLetterSpacing(section1);
+  const supplierDetails = manufacturerSubsection(normalizedSection) || supplierDetailsUnderHeading(normalizedSection, rule);
+  const value = manufacturerValue(supplierDetails, rule)
+    || (supplierDetails ? undefined : rule.labels.map((label) => valueForLabel(normalizedSection, label)).find(Boolean));
+  return value ? cleanManufacturerValue(value) : manufacturerFromHeader(text, language);
+}
+
+function manufacturerSubsection(section: string): string {
+  const expression = new RegExp(
+    `(?:^|\\n)\\s*1\\s*[.\\-]\\s*3\\s*\\.?\\s*([\\s\\S]*?)(?=(?:\\n|\\s)1\\s*[.\\-]\\s*4\\s|$)`,
+    'iu',
+  );
+  return section.match(expression)?.[1] ?? '';
+}
+
+function supplierDetailsUnderHeading(section: string, rule: ManufacturerRule): string {
+  for (const heading of rule.headingTerms) {
+    const expression = new RegExp(`(?:^|\\n)\\s*${ocrLabel(heading)}[^\\n]*\\n([\\s\\S]*)`, 'iu');
+    const match = section.match(expression)?.[1];
+    if (match) return match;
+  }
+  return '';
+}
+
 function getSection(text: string, number: number, language: FdsLanguage): string {
   const heading = language === 'es' ? 'SECCI(?:Ó|O)N' : language === 'fr' ? 'RUBRIQUE|SECTION' : 'SECTION';
   const expression = new RegExp(
@@ -88,11 +136,70 @@ function contentUnderHeading(section: string, label: string): string {
 }
 
 function contentForSubsectionNumber(section: string, number: string): string {
+  const [major, minor] = number.split('.').map(Number);
+  const nextNumber = `${major}.${minor + 1}`;
   const expression = new RegExp(
-    `(?:^|\\n)\\s*${ocrSubsectionNumber(number)}\\s*\\.?\\s*([\\s\\S]*?)(?=(?:\\n|\\s)${ocrSubsectionNumber('1.2')}\\s|$)`,
+    `(?:^|\\n)\\s*${ocrSubsectionNumber(number)}\\s*\\.?\\s*([\\s\\S]*?)(?=(?:\\n|\\s)${ocrSubsectionNumber(nextNumber)}\\s|$)`,
     'iu',
   );
   return section.match(expression)?.[1] ?? '';
+}
+
+function manufacturerValue(value: string, rule: ManufacturerRule): string | undefined {
+  const lines = value.split('\n').map((line) => line.trim()).filter(Boolean);
+  for (const [index, line] of lines.entries()) {
+    const label = rule.labels.find((candidate) => new RegExp(`^${ocrLabel(candidate)}(?:\\s|:|-|$)`, 'iu').test(line));
+    if (!label) continue;
+
+    const inlineValue = line.slice(label.length).replace(/^\s*[:\-]?\s*/u, '');
+    if (inlineValue && !looksLikeContactLine(inlineValue)) return inlineValue;
+    if (lines[index + 1] && !looksLikeContactLine(lines[index + 1])) return lines[index + 1];
+  }
+  const firstLineValue = valueAfterColon(lines[0] ?? '');
+  if (firstLineValue && !/^(?:manufacturer|supplier|fabricant|fournisseur)\b/iu.test(firstLineValue)) {
+    return firstLineValue;
+  }
+
+  for (const label of rule.labels) {
+    const labelledValue = valueForLabel(value, label);
+    if (labelledValue && !looksLikeContactLine(labelledValue)) return labelledValue;
+  }
+
+  return lines
+    .map((line) => manufacturerValueFromLine(line, rule) || line)
+    .find((line) => line
+      && !isManufacturerLabel(line, rule)
+      && !/^(?:company|supplier|manufacturer|société|fournisseur|fabricant)\\s*[:.-]*$/iu.test(line)
+      && !rule.headingTerms.some((term) => line.toLocaleLowerCase().includes(term.toLocaleLowerCase()))
+      && !looksLikeContactLine(line));
+}
+
+function valueAfterColon(value: string): string | undefined {
+  const separatorIndex = value.indexOf(':');
+  const result = separatorIndex === -1 ? '' : value.slice(separatorIndex + 1).trim();
+  return result || undefined;
+}
+
+function manufacturerFromHeader(text: string, language: FdsLanguage): string {
+  const sectionStart = new RegExp(`(?:${language === 'fr' ? 'RUBRIQUE|SECTION' : 'SECTION'})\\s*1\\s*[:.]`, 'iu');
+  const header = text.slice(0, text.search(sectionStart));
+  return header.match(/^([A-Z][A-Z0-9&.-]*)\b/mu)?.[1] ?? notFound();
+}
+
+function isManufacturerLabel(value: string, rule: ManufacturerRule): boolean {
+  return rule.labels.some((label) => new RegExp(`^${ocrLabel(label)}\\s*:?\\s*$`, 'iu').test(value));
+}
+
+function manufacturerValueFromLine(line: string, rule: ManufacturerRule): string | undefined {
+  for (const label of rule.labels) {
+    const match = line.match(new RegExp(`^${ocrLabel(label)}(?:\\s*[:\\-]\\s*|\\s+)(.+)$`, 'iu'));
+    if (match?.[1] && !looksLikeContactLine(match[1])) return match[1];
+  }
+  return undefined;
+}
+
+function looksLikeContactLine(value: string): boolean {
+  return /^(?:tel|tél|fax|e-?mail|www\\.|https?:|address|adresse|street|rue|internal identification code)\\b/iu.test(value);
 }
 
 function ocrSubsectionNumber(number: string): string {
@@ -182,10 +289,14 @@ function cleanValue(value: string): string {
   return productValue.replace(/\s+/g, ' ').replace(/^[\s:;,-]+|[\s:;,-]+$/g, '').slice(0, 180) || notFound();
 }
 
+function cleanManufacturerValue(value: string): string {
+  return value.replace(/^[\\s:;,-]+|[\\s:;,-]+$/g, '').slice(0, 180) || notFound();
+}
+
 function normalizeOcrLetterSpacing(value: string): string {
   return value.replace(/\b(?:[A-Za-z]\s+){2,}[A-Za-z]\b/g, (match) => match.replace(/\s+/g, ''));
 }
 
 function notFound(): string {
-  return 'Non trouvé';
+  return 'Not found';
 }

@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
 import { vi } from 'vitest';
 import { App } from './app';
 
@@ -6,6 +7,7 @@ describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
+      providers: [provideHttpClient()],
     }).compileComponents();
   });
 
@@ -34,7 +36,7 @@ describe('App', () => {
     app.text.set('First line\nSecond line');
     fixture.detectChanges();
 
-    (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>('.tabs button')[0].click();
+    (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>('.tabs button')[1].click();
     fixture.detectChanges();
 
     (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>('.copy-button')?.click();
@@ -44,7 +46,7 @@ describe('App', () => {
     fixture.detectChanges();
     expect((fixture.nativeElement as HTMLElement).querySelector('.copy-button')?.textContent).toContain('Résultat copié');
 
-    (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>('.tabs button')[1].click();
+    (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>('.tabs button')[0].click();
     fixture.detectChanges();
     expect((fixture.nativeElement as HTMLElement).querySelector('.copy-button')?.textContent).toContain('Copier le résulat');
   });

@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 import { extractFdsData, type FdsLanguage } from './fds-rules';
+import { FdsPromptExtractionService } from './fds-prompt-extraction.service';
 
 export type { FdsLanguage } from './fds-rules';
 
@@ -17,6 +18,8 @@ export class PdfAnalysisService {
   private pdfjs: Promise<typeof import('pdfjs-dist')> | undefined;
   private paddleOcr: Promise<PaddleOcr> | undefined;
 
+  constructor(private readonly promptExtraction: FdsPromptExtractionService) {}
+
   async analyse(file: File, language: FdsLanguage): Promise<PdfAnalysis> {
     const { pageCount, text, pdf } = await this.extractText(file);
     const usableText = text.trim() ? text : await this.extractTextWithOcr(pdf);
@@ -27,7 +30,11 @@ export class PdfAnalysisService {
     return {
       text: usableText,
       pageCount,
-      fdsData: extractFdsData(usableText, language),
+      fdsData: await this.promptExtraction.extract(
+        usableText,
+        language,
+        extractFdsData(usableText, language),
+      ),
     };
   }
 

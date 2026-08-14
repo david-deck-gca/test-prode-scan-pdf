@@ -2,6 +2,9 @@
   - key: product_name
     - section: 1
     - expected_value: Hydroxylammonium sulfate 11% HA
+  - key: manufacturer
+    - section: 1
+    - expected_value: BASF SE
   - key: un_number
     - section: 14
     - expected_value: 3264
@@ -10,11 +13,17 @@
   - key: product_name
     - section: 1
     - expected_value: FBD (biodiesel bottoms) refined
+  - key: manufacturer
+    - section: fallback
+    - expected_value: OBEX
 
 - file: en/82902.pdf
   - key: product_name
     - section: 1
     - expected_value: Acrylamide 30% Solution
+  - key: manufacturer
+    - section: 1
+    - expected_value: ECEM European Chemical Marketing BV
   - key: un_number
     - section: 14
     - expected_value: 3426
@@ -23,6 +32,9 @@
   - key: product_name
     - section: 1
     - expected_value: SOLVESSO™ 150
+  - key: manufacturer
+    - section: 1
+    - expected_value: ExxonMobil Petroleum & Chemical BV
   - key: un_number
     - section:
     - expected_value: 3082
@@ -31,6 +43,9 @@
   - key: product_name
     - section: 1
     - expected_value: Spot Primer Blue (Aerosol)
+  - key: manufacturer
+    - section: 1
+    - expected_value: Akzo Nobel Car Refinishes B.V.
   - key: un_number
     - section: 14
     - expected_value: 1950
@@ -39,11 +54,17 @@
   - key: product_name
     - section: 1
     - expected_value: DESMODUR VL 2096
+  - key: manufacturer
+    - section: 1
+    - expected_value: Covestro Deutschland AG
 
 - file: fr/73075.pdf
   - key: product_name
     - section: 1
     - expected_value: SUPERCARBURANT SANS PLOMB 95 E10 (SP95E10)
+  - key: manufacturer
+    - section: 1
+    - expected_value: STEDIS
   - key: un_number
     - section: 14
     - expected_value: 1203
@@ -52,6 +73,9 @@
   - key: product_name
     - section: 1
     - expected_value: CUMENE POUR LA SYNTHESE
+  - key: manufacturer
+    - section: 1
+    - expected_value: Merck Life Science S.A.S
   - key: un_number
     - section: 14
     - expected_value: 1918
@@ -60,21 +84,33 @@
   - key: product_name
     - section: 1
     - expected_value: DESMODUR 44 V 10 L
+  - key: manufacturer
+    - section: 1
+    - expected_value: Covestro Deutschland AG
 
 - file: fr/84442.pdf
   - key: product_name
     - section: 1
     - expected_value: Safebrake 16 M (DOT 4) LV
+  - key: manufacturer
+    - section: 1
+    - expected_value: Clariant Produkte (Deutschland) GmbH
 
 - file: fr/85936.pdf
   - key: product_name
     - section: 1
     - expected_value: N-Formylmorpholine
+  - key: manufacturer
+    - section: 1
+    - expected_value: BASF SE
 
 - file: fr/86767.pdf
   - key: product_name
     - section: 1
     - expected_value: GAZOLE (GO)
+  - key: manufacturer
+    - section: 1
+    - expected_value: TotalEnergies Marketing France
   - key: un_number
     - section: 14
     - expected_value: 1202
@@ -83,3 +119,6 @@
   - key: product_name
     - section: 1
     - expected_value: CONDACUT DP 430 R
+  - key: manufacturer
+    - section: 1
+    - expected_value: CONDAT
