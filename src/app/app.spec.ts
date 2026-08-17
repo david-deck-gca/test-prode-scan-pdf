@@ -34,7 +34,7 @@ describe('App', () => {
     app.text.set('First line\nSecond line');
     fixture.detectChanges();
 
-    (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>('.tabs button')[0].click();
+    (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>('.tabs button')[1].click();
     fixture.detectChanges();
 
     (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>('.copy-button')?.click();
