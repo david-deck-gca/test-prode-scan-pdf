@@ -70,22 +70,27 @@ export class PdfAnalysisService {
     pdf: PDFDocumentProxy,
   ): Promise<string> {
     const ocr = await this.getPaddleOcr();
-    const pages: string[] = [];
-    for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
-      const page = await pdf.getPage(pageNumber);
-      const viewport = page.getViewport({ scale: 2 });
-      const canvas = document.createElement('canvas');
-      canvas.width = Math.ceil(viewport.width);
-      canvas.height = Math.ceil(viewport.height);
-      const context = canvas.getContext('2d');
-      if (!context) throw new Error('Impossible de preparer une page pour la reconnaissance OCR.');
+    const imageUrls = await Promise.all(
+      Array.from({ length: pdf.numPages }, async (_, i) => {
+        const pageNumber = i + 1;
+        const page = await pdf.getPage(pageNumber);
+        const viewport = page.getViewport({ scale: 2 });
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.ceil(viewport.width);
+        canvas.height = Math.ceil(viewport.height);
+        const context = canvas.getContext('2d');
+        if (!context) throw new Error('Impossible de preparer une page pour la reconnaissance OCR.');
+        await page.render({ canvas, canvasContext: context, viewport }).promise;
+        const image = await new Promise<Blob>((resolve, reject) => canvas.toBlob((blob) => {
+          if (blob) resolve(blob);
+          else reject(new Error('Impossible de preparer une image pour la reconnaissance OCR.'));
+        }, 'image/png'));
+        return URL.createObjectURL(image);
+      }),
+    );
 
-      await page.render({ canvas, canvasContext: context, viewport }).promise;
-      const image = await new Promise<Blob>((resolve, reject) => canvas.toBlob((blob) => {
-        if (blob) resolve(blob);
-        else reject(new Error('Impossible de preparer une image pour la reconnaissance OCR.'));
-      }, 'image/png'));
-      const imageUrl = URL.createObjectURL(image);
+    const pages: string[] = [];
+    for (const imageUrl of imageUrls) {
       try {
         const lines = await ocr.detect(imageUrl);
         pages.push(lines.map((line) => line.text).filter(Boolean).join('\n'));
@@ -107,10 +112,10 @@ export class PdfAnalysisService {
       import('onnxruntime-web'),
     ]);
     ort.env.wasm.wasmPaths = new URL('assets/paddleocr/ort/', document.baseURI).toString();
-    ort.env.wasm.numThreads = 1;
+    ort.env.wasm.numThreads = navigator.hardwareConcurrency || 4;
     return Ocr.create({
       models: {
-        detectionPath: new URL('assets/paddleocr/models/ch_PP-OCRv4_det_infer.onnx', document.baseURI).toString(),
+        detectionPath: new URL('assets/paddleocr/models/en_PP-OCRv3_det_infer.onnx', document.baseURI).toString(),
         recognitionPath: new URL('assets/paddleocr/models/latin_PP-OCRv5_mobile_rec.onnx', document.baseURI).toString(),
         dictionaryPath: new URL('assets/paddleocr/models/latin_PP-OCRv5_mobile_rec_dict.txt', document.baseURI).toString(),
       },

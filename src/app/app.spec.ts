@@ -22,7 +22,7 @@ describe('App', () => {
     expect(compiled.querySelector('.document-panel h2')?.textContent).toContain('Votre fichier');
   });
 
-  it('copies text with Windows line endings', async () => {
+  it('copies native PDF text with Windows line endings', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
     const fixture = TestBed.createComponent(App);
@@ -44,8 +44,31 @@ describe('App', () => {
     fixture.detectChanges();
     expect((fixture.nativeElement as HTMLElement).querySelector('.copy-button')?.textContent).toContain('Résultat copié');
 
-    (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>('.tabs button')[1].click();
+    (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>('.tabs button')[0].click();
     fixture.detectChanges();
     expect((fixture.nativeElement as HTMLElement).querySelector('.copy-button')?.textContent).toContain('Copier le résulat');
+  });
+
+  it('copies OCR text without one-character-per-line', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+    const fixture = TestBed.createComponent(App);
+    const app = fixture.componentInstance as unknown as {
+      status: { set(value: string): void };
+      text: { set(value: string): void };
+    };
+    app.status.set('complete');
+    app.text.set('I d e n t i f i e r\nF B D');
+    fixture.detectChanges();
+
+    (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>('.tabs button')[1].click();
+    fixture.detectChanges();
+
+    (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>('.copy-button')?.click();
+    await fixture.whenStable();
+
+    expect(writeText).toHaveBeenCalledWith('I d e n t i f i e r\r\nF B D');
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).querySelector('.copy-button')?.textContent).toContain('Résultat copié');
   });
 });

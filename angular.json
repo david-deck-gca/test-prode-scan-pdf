@@ -33,14 +33,9 @@
                 "output": "assets/pdfjs"
               },
               {
-                "glob": "ort-wasm*.*",
+                "glob": "ort-wasm-simd-threaded*",
                 "input": "node_modules/onnxruntime-web/dist",
                 "output": "assets/paddleocr/ort"
-              },
-              {
-                "glob": "*",
-                "input": "node_modules/@gutenye/ocr-models/assets",
-                "output": "assets/paddleocr/models"
               },
               {
                 "glob": "opencv-browser.js",
@@ -78,6 +73,12 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {
+            "headers": {
+              "Cross-Origin-Opener-Policy": "same-origin",
+              "Cross-Origin-Embedder-Policy": "require-corp"
+            }
+          },
           "configurations": {
             "production": {
               "buildTarget": "test-prode-scan-pdf:build:production"
