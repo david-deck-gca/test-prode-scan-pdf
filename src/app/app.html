@@ -28,7 +28,7 @@
       </div>
       <div class="result-body">
         @if (status() === 'processing') {
-          <div class="processing"><span class="scanner"></span><strong>Analyse FDS en cours...</strong><small>Lecture PDF, détection des rubriques et règles d'extraction</small></div>
+          <div class="processing"><span class="scanner"></span><strong>Analyse FDS en cours...</strong><small>Lecture PDF et analyse par le prompt local</small></div>
         } @else if (status() === 'complete') {
           @if (selectedTab() === 'content') { <pre>{{ text() }}</pre> } @else { <pre>{{ resultJson() }}</pre> }
         } @else {

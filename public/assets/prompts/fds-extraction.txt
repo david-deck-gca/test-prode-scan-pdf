@@ -6,6 +6,7 @@ Réponds uniquement avec un objet JSON valide, sans Markdown ni commentaire :
 Règles générales :
 - Le texte OCR peut être en français, anglais ou espagnol.
 - Utilise uniquement les informations présentes dans le texte. Ne déduis rien.
+- Analyse uniquement la rubrique 1 (« Identification ») et ignore toutes les autres rubriques.
 - Nettoie les espaces superflus et les artefacts OCR.
 - Si une valeur est absente, ambiguë ou inutilisable, utilise exactement "Not found".
 
@@ -14,9 +15,8 @@ product_name :
 - Retourne le nom du produit sans son libellé.
 
 un_number :
-- Cherche dans la section 14 près de « UN number », « Numéro ONU », « Número ONU », « UN-No. » ou de leurs équivalents.
-- Retourne uniquement les quatre chiffres, sans le préfixe « UN ».
-- Ignore les numéros de téléphone, les références internes et les numéros CAS.
+- Le numéro ONU relève habituellement de la rubrique 14, qui ne doit pas être analysée.
+- Retourne exactement "Not found".
 
 manufacturer :
 - Cherche d'abord dans la section 1.3, près de « Informations sur le fournisseur », « Details of the supplier » ou de leurs équivalents.

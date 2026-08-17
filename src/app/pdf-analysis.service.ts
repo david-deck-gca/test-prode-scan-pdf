@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
-import { extractFdsData, type FdsLanguage } from './fds-rules';
 import { FdsPromptExtractionService } from './fds-prompt-extraction.service';
+import type { FdsLanguage } from './fds-types';
 
-export type { FdsLanguage } from './fds-rules';
+export type { FdsLanguage } from './fds-types';
 
 type PaddleOcr = Awaited<ReturnType<(typeof import('@gutenye/ocr-browser'))['default']['create']>>;
 
@@ -30,11 +30,7 @@ export class PdfAnalysisService {
     return {
       text: usableText,
       pageCount,
-      fdsData: await this.promptExtraction.extract(
-        usableText,
-        language,
-        extractFdsData(usableText, language),
-      ),
+      fdsData: await this.promptExtraction.extract(usableText, language),
     };
   }
 

@@ -7,6 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
+    "test:ai-regression": "playwright test",
     "postinstall": "node scripts/prepare-opencv.mjs"
   },
   "private": true,
@@ -28,6 +29,7 @@
   },
   "devDependencies": {
     "@angular/build": "^22.0.5",
+    "@playwright/test": "^1.55.0",
     "@angular/cli": "^22.0.5",
     "@angular/compiler-cli": "^22.0.0",
     "jsdom": "^28.0.0",

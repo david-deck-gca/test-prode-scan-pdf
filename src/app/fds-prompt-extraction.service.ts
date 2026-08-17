@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
-import type { FdsLanguage } from './fds-rules';
+import type { FdsLanguage } from './fds-types';
 
 type FdsData = Record<string, string>;
 
@@ -29,22 +29,20 @@ export class FdsPromptExtractionService {
     void Promise.all([this.getModel(), this.getPrompt()]).catch(() => undefined);
   }
 
-  async extract(text: string, language: FdsLanguage, fallback: FdsData): Promise<FdsData> {
-    try {
-      const [model, prompt] = await Promise.all([this.getModel(), this.getPrompt()]);
-      const responses = await model([
-        { role: 'system', content: prompt },
-        { role: 'user', content: `Langue attendue : ${language}\n\nTexte OCR de la FDS :\n---\n${relevantText(text)}\n---` },
-      ], {
-        do_sample: false,
-        max_new_tokens: 160,
-        temperature: 0,
-        return_full_text: false,
-      });
-      return validFdsData(responses[0]?.generated_text.at(-1)?.content) ?? fallback;
-    } catch {
-      return fallback;
-    }
+  async extract(text: string, language: FdsLanguage): Promise<FdsData> {
+    const [model, prompt] = await Promise.all([this.getModel(), this.getPrompt()]);
+    const responses = await model([
+      { role: 'system', content: prompt },
+      { role: 'user', content: `Langue attendue : ${language}\n\nTexte OCR de la FDS :\n---\n${modelInput(text)}\n---` },
+    ], {
+      do_sample: false,
+      max_new_tokens: 160,
+      temperature: 0,
+      return_full_text: false,
+    });
+    const data = validFdsData(responses[0]?.generated_text.at(-1)?.content);
+    if (!data) throw new Error('Le modele local n a pas retourne de donnees FDS valides.');
+    return data;
   }
 
   private getModel(): Promise<TextGenerationPipeline> {
@@ -68,17 +66,44 @@ export class FdsPromptExtractionService {
 
   private async createModel(): Promise<TextGenerationPipeline> {
     const { pipeline } = await import('@huggingface/transformers');
+    if (await webGpuAvailable()) {
+      try {
+        return await pipeline('text-generation', MODEL_ID, {
+          device: 'webgpu',
+          dtype: 'q4f16',
+        }) as unknown as TextGenerationPipeline;
+      } catch {
+        // WebGPU can be exposed but unavailable, for example in headless browsers.
+      }
+    }
     return pipeline('text-generation', MODEL_ID, {
-      device: 'gpu' in navigator ? 'webgpu' : 'wasm',
-      dtype: 'q4f16',
+      device: 'wasm',
+      dtype: 'q4',
     }) as unknown as TextGenerationPipeline;
   }
 }
 
-function relevantText(text: string): string {
-  const sections = text.match(/(?:RUBRIQUE|SECTION|SECCI(?:O|Ó)N)\s*(?:1|14)\s*[:.\-][\s\S]*?(?=(?:RUBRIQUE|SECTION|SECCI(?:O|Ó)N)\s*\d+\s*[:.\-]|$)/giu) ?? [];
-  const header = text.slice(0, 4_000);
-  return [header, ...sections].join('\n\n').slice(0, 24_000);
+async function webGpuAvailable(): Promise<boolean> {
+  const gpu = (navigator as unknown as { gpu?: { requestAdapter(): Promise<unknown> } }).gpu;
+  return Boolean(await gpu?.requestAdapter());
+}
+
+function modelInput(text: string): string {
+  const headings = [...text.matchAll(/(?:^|\n)\s*(?:RUBRIQUE|SECTION|SECCI(?:O|Ó)N)\s*(\d{1,2})\s*[:.\-]/gimu)];
+  const usefulSections = headings.flatMap((heading, index) => {
+    if (heading[1] !== '1' && heading[1] !== '14') return [];
+    const end = headings[index + 1]?.index ?? text.length;
+    return [text.slice(heading.index, end)];
+  }).join('\n\n');
+
+  return limitModelInput(usefulSections || text);
+}
+
+function limitModelInput(text: string): string {
+  const maxLength = 6_000;
+  if (text.length <= maxLength) return text;
+  const halfLength = maxLength / 2;
+  return `${text.slice(0, halfLength)}\n\n[... texte tronque ...]\n\n${text.slice(-halfLength)}`;
 }
 
 function validFdsData(response: string | undefined): FdsData | undefined {
