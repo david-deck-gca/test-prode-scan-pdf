@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { extractFdsData, type FdsLanguage } from './fds-rules';
+import { loadFdsRules, reloadFdsRules, type FdsLanguage, type FdsRulesModule } from './fds-rules';
 
 interface TestCase {
   file: string;
@@ -10,9 +10,26 @@ interface TestCase {
 
 const fixturesDirectory = resolve(process.cwd(), 'examples', 'FDS');
 
+let fdsModule: FdsRulesModule;
+const testRulesPath = resolve(process.cwd(), 'public', 'assets', 'fds', 'rules.js');
+
+beforeAll(async () => {
+  const code = await readFile(testRulesPath, 'utf8');
+  const testUrl = `file://${testRulesPath.replace(/\\/g, '/')}`;
+
+  const fn = new Function(code);
+  fn();
+  fdsModule = (globalThis as unknown as { FdsRules: FdsRulesModule }).FdsRules;
+
+  loadFdsRules(Promise.resolve(fdsModule));
+});
+
 describe('FDS rules', async () => {
-  const rules = await readText('rules.MD');
-  const testCases = parseTestCases(await readText('tests.MD'));
+  let rules: string;
+
+  beforeAll(async () => {
+    rules = await readText('rules.MD');
+  });
 
   it('documents the French product_name rule', () => {
     expect(rules).toMatch(/key:\s*product_name/u);
@@ -40,15 +57,17 @@ describe('FDS rules', async () => {
     ['en', 'SECTION 1 Identification of the substance\n11 Product identifer\nOCR number fallback EN\n12 Uses', 'OCR number fallback EN'],
     ['en', 'SECTION1:\nIdentification of the substance/mixture and of the company/undertaking\n1.1Productidentifier\nTradename:FDB(biodieselbottoms)refined', 'FBD (biodiesel bottoms) refined'],
   ] as const)('extracts product_name from the documented path', (language, text, expectedValue) => {
-    expect(extractFdsData(text, language)['product_name']).toBe(expectedValue);
+    expect(fdsModule.extractFdsData(text, language)['product_name']).toBe(expectedValue);
   });
 
   it.each([
     ['fr', 'RUBRIQUE 14 : Informations relatives au transport\nCode ONU : 1203\n14.2', '1203'],
     ['en', 'SECTION 14: Transport information\nUN number ADR: UN 3264\n14.2', '3264'],
   ] as const)('extracts un_number from the documented path', (language, text, expectedValue) => {
-    expect(extractFdsData(text, language)['un_number']).toBe(expectedValue);
+    expect(fdsModule.extractFdsData(text, language)['un_number']).toBe(expectedValue);
   });
+
+  const testCases = await readText('tests.MD').then(parseTestCases);
 
   for (const testCase of testCases) {
     const language = languageForFixture(testCase.file);
@@ -59,10 +78,9 @@ describe('FDS rules', async () => {
 
     it(`${testCase.file} extracts ${testCase.key}`, async () => {
       const text = testCase.file === 'en/72941.pdf'
-        // PaddleOCR runs in the browser; keep its validated transcription as a unit-test fixture.
         ? await readText('en/72941.ocr.txt')
         : await extractPdfText(testCase.file);
-      expect(extractFdsData(text, language)[testCase.key]).toBe(testCase.expectedValue);
+      expect(fdsModule.extractFdsData(text, language)[testCase.key]).toBe(testCase.expectedValue);
     }, 30_000);
   }
 });

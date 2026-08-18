@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
-import { extractFdsData, type FdsLanguage } from './fds-rules';
+import { extractFdsData, loadFdsRules, reloadFdsRules, type FdsLanguage, type FdsRulesModule } from './fds-rules';
 
 export type { FdsLanguage } from './fds-rules';
 
@@ -16,6 +16,15 @@ export interface PdfAnalysis {
 export class PdfAnalysisService {
   private pdfjs: Promise<typeof import('pdfjs-dist')> | undefined;
   private paddleOcr: Promise<PaddleOcr> | undefined;
+  private rulesUrl: string | undefined;
+
+  setRulesUrl(url: string): void {
+    this.rulesUrl = url;
+  }
+
+  reloadRules(): Promise<FdsRulesModule> {
+    return reloadFdsRules(this.rulesUrl);
+  }
 
   async analyse(file: File, language: FdsLanguage): Promise<PdfAnalysis> {
     const { pageCount, text, pdf } = await this.extractText(file);
@@ -27,7 +36,7 @@ export class PdfAnalysisService {
     return {
       text: usableText,
       pageCount,
-      fdsData: extractFdsData(usableText, language),
+      fdsData: await extractFdsData(usableText, language, this.rulesUrl),
     };
   }
 
