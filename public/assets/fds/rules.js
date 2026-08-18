@@ -15,7 +15,7 @@
   };
 
   function notFound() {
-    return 'Non trouvé';
+    return 'Not applicable';
   }
 
   function escapeExpression(value) {
@@ -190,10 +190,38 @@
     return match ? match[1] : notFound();
   }
 
+  function uniqueCodes(codes) {
+    var seen = {};
+    return codes.filter(function (c) { return seen.hasOwnProperty(c) ? false : (seen[c] = true); });
+  }
+
+  function extractHCodes(text) {
+    var codes = text.match(/(?<!EU)H\d{3}[A-Z]?/gu);
+    return codes ? uniqueCodes(codes) : [];
+  }
+
+  function extractPCodes(text) {
+    var codes = text.match(/P\d{3}(?:\+P\d{3})*/gu);
+    return codes ? uniqueCodes(codes) : [];
+  }
+
+  function hazardStatements(section2) {
+    return extractHCodes(section2);
+  }
+
+  function precautionaryStatements(section2) {
+    return extractPCodes(section2);
+  }
+
   function extractFdsData(text, language) {
+    var section1 = getSection(text, 1, language) || text;
+    var section2 = getSection(text, 2, language) || text;
+    var section14 = getSection(text, 14, language) || text;
     return {
-      product_name: productName(getSection(text, 1, language) || text, language),
-      un_number: unNumber(getSection(text, 14, language) || text, language),
+      product_name: productName(section1, language),
+      un_number: unNumber(section14, language),
+      hazard_statements: hazardStatements(section2),
+      precautionary_statements: precautionaryStatements(section2),
     };
   }
 
@@ -201,5 +229,7 @@
     extractFdsData: extractFdsData,
     productName: productName,
     unNumber: unNumber,
+    hazardStatements: hazardStatements,
+    precautionaryStatements: precautionaryStatements,
   };
 })(typeof window !== 'undefined' ? window : globalThis);

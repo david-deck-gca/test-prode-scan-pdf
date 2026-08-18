@@ -1,7 +1,7 @@
 export type FdsLanguage = 'en' | 'es' | 'fr';
 
 export interface FdsRulesModule {
-  extractFdsData(text: string, language: FdsLanguage): Record<string, string>;
+  extractFdsData(text: string, language: FdsLanguage): Record<string, string | string[]>;
 }
 
 const DEFAULT_RULES_URL = new URL('assets/fds/rules.js', document.baseURI).toString();
@@ -40,7 +40,7 @@ export function reloadFdsRules(url?: string): Promise<FdsRulesModule> {
   return loadFdsRules(url);
 }
 
-export async function extractFdsData(text: string, language: FdsLanguage, rulesUrl?: string): Promise<Record<string, string>> {
+export async function extractFdsData(text: string, language: FdsLanguage, rulesUrl?: string): Promise<Record<string, string | string[]>> {
   const mod = await loadFdsRules(rulesUrl);
   return mod.extractFdsData(text, language);
 }

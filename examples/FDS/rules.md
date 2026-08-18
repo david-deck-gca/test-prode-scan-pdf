@@ -8,3 +8,17 @@
     - path: Section 14 / "UN number ADR" or "UN number"
   - language: fr
     - path: RUBRIQUE 14 / "Code ONU" or "Numéro ONU"
+- key: hazard_statements
+  - language: en
+    - path: Section 2 / H-codes extracted by regex /H\d{3}[A-Z]?/
+  - language: fr
+    - path: RUBRIQUE 2 / H-codes extracted by regex /H\d{3}[A-Z]?/
+  - language: es
+    - path: SECCIÓN 2 / H-codes extracted by regex /H\d{3}[A-Z]?/
+- key: precautionary_statements
+  - language: en
+    - path: Section 2 / P-codes extracted by regex /P\d{3}(?:\+P\d{3})*/
+  - language: fr
+    - path: RUBRIQUE 2 / P-codes extracted by regex /P\d{3}(?:\+P\d{3})*/
+  - language: es
+    - path: SECCIÓN 2 / P-codes extracted by regex /P\d{3}(?:\+P\d{3})*/
