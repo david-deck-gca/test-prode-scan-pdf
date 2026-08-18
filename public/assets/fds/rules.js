@@ -114,14 +114,24 @@
     return match ? match[1] : '';
   }
 
-  function getSection(text, number, language) {
+function getSection(text, number, language) {
     var heading = language === 'es' ? 'SECCI(?:Ó|O)N' : language === 'fr' ? 'RUBRIQUE|SECTION' : 'SECTION';
+    var nextNumber = number + 1;
+    var nextPattern = '(?:' + heading + ')\\s*' + nextNumber + '\\s*[:.\\-]';
     var expression = new RegExp(
-      '(?:' + heading + ')\\s*' + number + '\\s*[:.\\-][\\s\\S]*?(?=(?:' + heading + ')\\s*' + (number + 1) + '\\s*[:.\\-]|$)',
+      '(?:' + heading + ')\\s*' + number + '\\s*[:.\\-][\\s\\S]*?(?=' + nextPattern + '|$)',
       'i',
     );
     var match = text.match(expression);
-    return match ? match[0] : '';
+    if (match) return match[0];
+
+    var headPattern = '(?:^|\\n)\\s*' + number + '\\s*[:.\\-]\\s*[A-Z]';
+    nextPattern = '(?:^|\\n)\\s*' + nextNumber + '\\s*[:.\\-]\\s*[A-Z]';
+    var startMatch = text.match(new RegExp(headPattern, 'im'));
+    if (!startMatch) return '';
+    var nextMatch = text.slice(startMatch.index + startMatch[0].length).match(new RegExp(nextPattern, 'im'));
+    var endIndex = nextMatch ? startMatch.index + startMatch[0].length + nextMatch.index : text.length;
+    return text.slice(startMatch.index, endIndex);
   }
 
   function cleanValue(value) {
