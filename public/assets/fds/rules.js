@@ -206,7 +206,14 @@ function getSection(text, number, language) {
   }
 
   function extractHCodes(text) {
-    var codes = text.match(/(?<!EU)H\d{3}[A-Za-z]{0,2}(?!\w)/gu);
+    var hazardLabels = ['Hazard statements', 'Mentions de danger', 'Indicaciones de peligro', 'Hazard statements (CLP)'];
+    var idx = text.length;
+    for (var i = 0; i < hazardLabels.length; i++) {
+      var found = text.search(new RegExp(escapeExpression(hazardLabels[i]), 'iu'));
+      if (found !== -1 && found < idx) idx = found;
+    }
+    var searchText = idx < text.length ? text.slice(0, idx) : text;
+    var codes = searchText.match(/(?<!EU)H\d{3}[A-Za-z]{0,2}(?!\w)/gu);
     return codes ? uniqueCodes(codes) : [];
   }
 

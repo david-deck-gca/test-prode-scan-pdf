@@ -1,12 +1,7 @@
 - file: en/72476.pdf
   - key: product_name
-    - section: 1
     - expected_value: Hydroxylammonium sulfate 11% HA
-  - key: un_number
-    - section: 14
-    - expected_value: 3264
   - key: hazard_statements
-    - section: 2
     - expected_values:
       - H290
       - H320
@@ -18,7 +13,6 @@
       - H373
       - H400
   - key: precautionary_statements
-    - section: 2
     - expected_values:
       - P280
       - P201
@@ -43,25 +37,19 @@
       - P405
       - P406
       - P501
+  - key: un_number
+    - expected_value: 3264
 - file: en/72941.pdf
   - key: product_name
-    - section: 1
     - expected_value: FBD (biodiesel bottoms) refined
   - key: hazard_statements
-    - section: 2
     - expected_values: []
   - key: precautionary_statements
-    - section: 2
     - expected_values: []
 - file: en/82902.pdf
   - key: product_name
-    - section: 1
     - expected_value: Acrylamide 30% Solution
-  - key: un_number
-    - section: 14
-    - expected_value: 3426
   - key: hazard_statements
-    - section: 2
     - expected_values:
       - H302
       - H319
@@ -71,7 +59,6 @@
       - H361
       - H373
   - key: precautionary_statements
-    - section: 2
     - expected_values:
       - P201
       - P261
@@ -79,22 +66,18 @@
       - P280
       - P308+P313
       - P314
+  - key: un_number
+    - expected_value: 3426
 - file: en/84602.pdf
   - key: product_name
-    - section: 1
     - expected_value: SOLVESSO™ 150
-  - key: un_number
-    - section: 14
-    - expected_value: 3082
   - key: hazard_statements
-    - section: 2
     - expected_values:
       - H351
       - H336
       - H304
       - H411
   - key: precautionary_statements
-    - section: 2
     - expected_values:
       - P201
       - P202
@@ -109,12 +92,12 @@
       - P403+P233
       - P405
       - P501
+  - key: un_number
+    - expected_value: 3082
 - file: es/11094.pdf
   - key: product_name
-    - section: 1
     - expected_value: FORMUREA (UFI: P4TQ-F428-710D-SDDX)
   - key: hazard_statements
-    - section: 2
     - expected_values:
       - H302
       - H330
@@ -125,7 +108,6 @@
       - H341
       - H350
   - key: precautionary_statements
-    - section: 2
     - expected_values:
       - P201+P202
       - P260
@@ -136,13 +118,8 @@
       - P308+P313
 - file: fr/159-SIKKENS-SpotPrimerBlue.pdf
   - key: product_name
-    - section: 1
     - expected_value: Spot Primer Blue (Aerosol)
-  - key: un_number
-    - section: 14
-    - expected_value: 1950
   - key: hazard_statements
-    - section: 2
     - expected_values:
       - H222
       - H229
@@ -150,7 +127,6 @@
       - H336
       - H411
   - key: precautionary_statements
-    - section: 2
     - expected_values:
       - P280
       - P210
@@ -165,12 +141,12 @@
       - P410+P412
       - P403+P233
       - P501
+  - key: un_number
+    - expected_value: 1950
 - file: fr/70841.pdf
   - key: product_name
-    - section: 1
     - expected_value: DESMODUR VL 2096
   - key: hazard_statements
-    - section: 2
     - expected_values:
       - H332
       - H315
@@ -181,7 +157,6 @@
       - H335
       - H373
   - key: precautionary_statements
-    - section: 2
     - expected_values:
       - P201
       - P260
@@ -191,13 +166,8 @@
       - P308+P313
 - file: fr/73075.pdf
   - key: product_name
-    - section: 1
     - expected_value: SUPERCARBURANT SANS PLOMB 95 E10 (SP95E10)
-  - key: un_number
-    - section: 14
-    - expected_value: 1203
   - key: hazard_statements
-    - section: 2
     - expected_values:
       - H224
       - H315
@@ -208,7 +178,6 @@
       - H304
       - H411
   - key: precautionary_statements
-    - section: 2
     - expected_values:
       - P102
       - P201
@@ -223,15 +192,12 @@
       - P331
       - P403+P233
       - P501
+  - key: un_number
+    - expected_value: 1203
 - file: fr/76517.pdf
   - key: product_name
-    - section: 1
     - expected_value: CUMENE POUR LA SYNTHESE
-  - key: un_number
-    - section: 14
-    - expected_value: 1918
   - key: hazard_statements
-    - section: 2
     - expected_values:
       - H226
       - H350
@@ -239,7 +205,6 @@
       - H304
       - H411
   - key: precautionary_statements
-    - section: 2
     - expected_values:
       - P202
       - P210
@@ -247,12 +212,12 @@
       - P273
       - P301+P310
       - P331
+  - key: un_number
+    - expected_value: 1918
 - file: fr/79389.pdf
   - key: product_name
-    - section: 1
     - expected_value: DESMODUR 44 V 10 L
   - key: hazard_statements
-    - section: 2
     - expected_values:
       - H332
       - H315
@@ -263,7 +228,6 @@
       - H335
       - H373
   - key: precautionary_statements
-    - section: 2
     - expected_values:
       - P201
       - P260
@@ -273,14 +237,11 @@
       - P308+P313
 - file: fr/84442.pdf
   - key: product_name
-    - section: 1
     - expected_value: Safebrake 16 M (DOT 4) LV
   - key: hazard_statements
-    - section: 2
     - expected_values:
       - H361fd
   - key: precautionary_statements
-    - section: 2
     - expected_values:
       - P202
       - P280
@@ -289,14 +250,11 @@
       - P501
 - file: fr/85936.pdf
   - key: product_name
-    - section: 1
     - expected_value: N-Formylmorpholine
   - key: hazard_statements
-    - section: 2
     - expected_values:
       - H317
   - key: precautionary_statements
-    - section: 2
     - expected_values:
       - P280
       - P261
@@ -307,13 +265,10 @@
       - P501
 - file: fr/86767.pdf
   - key: product_name
-    - section: 1
     - expected_value: GAZOLE (GO)
   - key: un_number
-    - section: 14
     - expected_value: 1202
   - key: hazard_statements
-    - section: 2
     - expected_values:
       - H226
       - H332
@@ -324,7 +279,6 @@
       - H304
       - H411
   - key: precautionary_statements
-    - section: 2
     - expected_values:
       - P201
       - P260
@@ -338,14 +292,11 @@
       - P501
 - file: fr/87239.pdf
   - key: product_name
-    - section: 1
     - expected_value: CONDACUT DP 430 R
   - key: hazard_statements
-    - section: 2
     - expected_values:
       - H319
   - key: precautionary_statements
-    - section: 2
     - expected_values:
       - P280
       - P305+P351+P338
