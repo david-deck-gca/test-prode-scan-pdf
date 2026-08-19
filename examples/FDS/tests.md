@@ -29,26 +29,20 @@
       - P270
       - P264
       - P234
-      - P308
-      - P311
-      - P305
-      - P351
-      - P338
+      - P308+P311
+      - P305+P351+P338
       - P314
       - P302
       - P352
-      - P361
-      - P364
+      - P361+P364
       - P330
-      - P332
-      - P313
+      - P332+P313
       - P391
-      - P337
+      - P337+P313
       - P390
       - P405
       - P406
       - P501
-
 - file: en/72941.pdf
   - key: product_name
     - section: 1
@@ -59,7 +53,6 @@
   - key: precautionary_statements
     - section: 2
     - expected_values: []
-
 - file: en/82902.pdf
   - key: product_name
     - section: 1
@@ -86,7 +79,6 @@
       - P280
       - P308+P313
       - P314
-
 - file: en/84602.pdf
   - key: product_name
     - section: 1
@@ -110,20 +102,13 @@
       - P271
       - P273
       - P280
-      - P301
-      - P331
-      - P310
-      - P304
-      - P312
-      - P340
-      - P308
-      - P313
+      - P301+P331+P310
+      - P304+P312+P340
+      - P308+P313
       - P391
-      - P403
-      - P233
+      - P403+P233
       - P405
       - P501
-
 - file: es/11094.pdf
   - key: product_name
     - section: 1
@@ -145,15 +130,10 @@
       - P201+P202
       - P260
       - P261
-      - P302
-      - P352
-      - P305
-      - P351
-      - P338
-      - P304
-      - P340
+      - P302+P352
+      - P305+P351+P338
+      - P304+P340
       - P308+P313
-
 - file: fr/100014_SDS_FR_FR.PDF
   - key: product_name
     - section: 1
@@ -175,10 +155,7 @@
       - P240
       - P241
       - P242
-      - P305
-      - P351
-      - P338
-
+      - P305+P351+P338
 - file: fr/159-SIKKENS-SpotPrimerBlue.pdf
   - key: product_name
     - section: 1
@@ -204,19 +181,12 @@
       - P261
       - P251
       - P391
-      - P304
-      - P312
-      - P305
-      - P351
-      - P338
-      - P337
-      - P313
-      - P410
-      - P412
-      - P403
-      - P233
+      - P304+P312
+      - P305+P351+P338
+      - P337+P313
+      - P410+P412
+      - P403+P233
       - P501
-
 - file: fr/70841.pdf
   - key: product_name
     - section: 1
@@ -239,12 +209,8 @@
       - P260
       - P264
       - P280
-      - P304
-      - P340
-      - P312
-      - P308
-      - P313
-
+      - P304+P340+P312
+      - P308+P313
 - file: fr/73075.pdf
   - key: product_name
     - section: 1
@@ -274,15 +240,11 @@
       - P273
       - P261
       - P280
-      - P304
-      - P340
-      - P301
-      - P310
+      - P304+P340
+      - P301+P310
       - P331
-      - P403
-      - P233
+      - P403+P233
       - P501
-
 - file: fr/76517.pdf
   - key: product_name
     - section: 1
@@ -305,10 +267,8 @@
       - P210
       - P233
       - P273
-      - P301
-      - P310
+      - P301+P310
       - P331
-
 - file: fr/79389.pdf
   - key: product_name
     - section: 1
@@ -331,12 +291,8 @@
       - P260
       - P264
       - P280
-      - P304
-      - P340
-      - P312
-      - P308
-      - P313
-
+      - P304+P340+P312
+      - P308+P313
 - file: fr/84442.pdf
   - key: product_name
     - section: 1
@@ -350,11 +306,9 @@
     - expected_values:
       - P202
       - P280
-      - P308
-      - P313
+      - P308+P313
       - P405
       - P501
-
 - file: fr/85936.pdf
   - key: product_name
     - section: 1
@@ -369,14 +323,10 @@
       - P280
       - P261
       - P272
-      - P303
-      - P352
-      - P333
-      - P311
-      - P362
-      - P364
+      - P303+P352
+      - P333+P311
+      - P362+P364
       - P501
-
 - file: fr/86767.pdf
   - key: product_name
     - section: 1
@@ -403,15 +353,11 @@
       - P280
       - P210
       - P273
-      - P308
-      - P313
-      - P301
-      - P310
+      - P308+P313
+      - P301+P310
       - P331
-      - P403
-      - P235
+      - P403+P235
       - P501
-
 - file: fr/87239.pdf
   - key: product_name
     - section: 1
@@ -424,6 +370,4 @@
     - section: 2
     - expected_values:
       - P280
-      - P305
-      - P351
-      - P338
+      - P305+P351+P338

@@ -211,7 +211,8 @@ function getSection(text, number, language) {
   }
 
   function extractPCodes(text) {
-    var codes = text.match(/P\d{3}(?:\+P\d{3})*/gu);
+    var normalized = text.replace(/(P\d{3})\s*[+,]\s*(?=P)/gu, '$1+');
+    var codes = normalized.match(/P\d{3}(?:\+P\d{3})*/gu);
     return codes ? uniqueCodes(codes) : [];
   }
 
