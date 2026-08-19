@@ -206,7 +206,7 @@ function getSection(text, number, language) {
   }
 
   function extractHCodes(text) {
-    var codes = text.match(/(?<!EU)H\d{3}[A-Z]?/gu);
+    var codes = text.match(/(?<!EU)H\d{3}[A-Za-z]{0,2}(?!\w)/gu);
     return codes ? uniqueCodes(codes) : [];
   }
 
@@ -230,9 +230,9 @@ function getSection(text, number, language) {
     var section14 = getSection(text, 14, language) || text;
     return {
       product_name: productName(section1, language),
-      un_number: unNumber(section14, language),
       hazard_statements: hazardStatements(section2),
       precautionary_statements: precautionaryStatements(section2),
+      un_number: unNumber(section14, language),
     };
   }
 
