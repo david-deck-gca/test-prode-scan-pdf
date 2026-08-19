@@ -203,7 +203,7 @@
       - H315
       - H340
       - H350
-      - H361
+      - H361fd
       - H336
       - H304
       - H411
@@ -278,7 +278,7 @@
   - key: hazard_statements
     - section: 2
     - expected_values:
-      - H361
+      - H361fd
   - key: precautionary_statements
     - section: 2
     - expected_values:
