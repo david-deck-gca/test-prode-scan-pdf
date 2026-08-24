@@ -35,7 +35,7 @@
           <div class="empty-result"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h5M9 13h6M9 17h4"/></svg></span><strong>En attente d'analyse</strong><p>Selectionnez un document et lancez l'extraction pour afficher son contenu ici.</p></div>
         }
       </div>
-      <div class="result-footer"><span><i class="privacy-icon">⌁</i> Vos donnees restent sur votre appareil</span>@if (status() === 'complete') { <button type="button" class="copy-button" (click)="copyResult()">@if (copyStatus() === 'copied') { Résultat copié } @else if (copyStatus() === 'error') { Copie impossible } @else { Copier le résulat }</button> }</div>
+      <div class="result-footer"><span><i class="privacy-icon">⌁</i> Vos donnees restent sur votre appareil</span>@if (status() === 'complete' && durationMs()) { <span class="duration">Analyse en {{ formatDuration(durationMs()!) }}</span> }@if (status() === 'complete') { <button type="button" class="copy-button" (click)="copyResult()">@if (copyStatus() === 'copied') { Résultat copié } @else if (copyStatus() === 'error') { Copie impossible } @else { Copier le résulat }</button> }</div>
     </div>
   </section>
 

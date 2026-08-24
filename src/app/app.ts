@@ -18,7 +18,8 @@ export class App {
   protected readonly language = signal<FdsLanguage>('fr');
   protected readonly text = signal('');
   protected readonly resultJson = signal('');
-  protected readonly pageCount = signal<number | undefined>(undefined);
+protected readonly pageCount = signal<number | undefined>(undefined);
+  protected readonly durationMs = signal<number | undefined>(undefined);
   protected readonly error = signal('');
   protected readonly copyStatus = signal<'idle' | 'copied' | 'error'>('idle');
 
@@ -38,7 +39,8 @@ export class App {
     this.fileSize.set(this.formatSize(file.size));
     this.text.set('');
     this.resultJson.set('');
-    this.pageCount.set(undefined);
+this.pageCount.set(undefined);
+    this.durationMs.set(undefined);
     this.copyStatus.set('idle');
     this.status.set('ready');
   }
@@ -62,15 +64,17 @@ export class App {
     }
 
     this.status.set('processing');
-    this.text.set('');
+this.text.set('');
     this.error.set('');
     this.copyStatus.set('idle');
 
+    const startedAt = performance.now();
     try {
       const analysis = await this.pdfAnalysis.analyse(this.file, this.language());
       this.status.set('complete');
       this.text.set(analysis.text);
       this.pageCount.set(analysis.pageCount);
+      this.durationMs.set(performance.now() - startedAt);
       this.resultJson.set(JSON.stringify(analysis.fdsData, null, 2));
     } catch (error: unknown) {
       this.status.set('ready');
@@ -112,7 +116,13 @@ export class App {
     if (!copied) throw new Error('Copy command failed');
   }
 
-  private formatSize(bytes: number): string {
+private formatSize(bytes: number): string {
     return `${(bytes / 1024 / 1024).toFixed(1).replace('.', ',')} Mo`;
+  }
+
+  protected formatDuration(milliseconds: number): string {
+    const seconds = milliseconds / 1000;
+    if (seconds < 1) return `${Math.round(milliseconds)} ms`;
+    return `${seconds.toFixed(1).replace('.', ',')} s`;
   }
 }
